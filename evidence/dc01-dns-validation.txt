@@ -1,0 +1,5 @@
+## DNS Validation Note
+
+The `dcdiag /test:dns` command completed successfully and confirmed that DC01 passed DNS testing. A warning was shown for the NAT adapter because it receives a dynamic IP address from VirtualBox NAT. This is acceptable in the lab design because the NAT adapter is used only for controlled outbound internet access.
+
+The host-only adapter is the primary lab interface and is statically configured as `192.168.56.30`, which supports Active Directory, DNS, LDAP, LDAPS, Kerberos, and SMB communication inside the controlled lab network.

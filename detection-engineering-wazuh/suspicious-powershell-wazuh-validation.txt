@@ -1,0 +1,22 @@
+data.win.system.channel
+Microsoft-Windows-PowerShell/Operational
+
+data.win.system.computer
+DESKTOP-QKT6LKD.cyber-lab.local
+
+data.win.system.eventID
+4104
+
+data.win.system.eventRecordID
+6906
+
+data.win.system.keywords
+0x0
+
+data.win.system.level
+5
+
+data.win.system.message
+"Creating Scriptblock text (1 of 1):
+Write-Output "SOC LAB POWERSHELL SIMULATION - T1059.001"
+Write-Output "Benign PowerShell download-and-execute validation"

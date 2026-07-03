@@ -1,0 +1,18 @@
+Kerberos TGS Request Wazuh Archive Validation Evidence
+======================================================
+
+agent.name: DC01
+agent.ip: 192.168.56.30
+manager.name: wazuh-server
+data.win.system.channel: Security
+data.win.system.eventID: 4769
+data.win.system.computer: DC01.cyber-lab.local
+data.win.system.message: A Kerberos service ticket was requested
+targetUserName: Administrator@CYBER-LAB.LOCAL
+targetDomainName: CYBER-LAB.LOCAL
+serviceName: DC01$ / krbtgt
+clientAddress: ::ffff:192.168.56.20
+ticketEncryptionType: 0x12
+
+Result:
+Event ID 4769 from DC01 was collected by Wazuh archives. No Wazuh alert was observed, so this is telemetry validation rather than a confirmed Kerberoasting detection.

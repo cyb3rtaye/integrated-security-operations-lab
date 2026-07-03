@@ -1,0 +1,37 @@
+PS C:\Tools\Sysmon> .\Sysmon64.exe -accepteula -i .\sysmonconfig-export.xml
+
+
+System Monitor v15.20 - System activity monitor
+By Mark Russinovich and Thomas Garnier
+Copyright (C) 2014-2026 Microsoft Corporation
+Using libxml2. libxml2 is Copyright (C) 1998-2012 Daniel Veillard. All Rights Reserved.
+Sysinternals - www.sysinternals.com
+
+Loading configuration file with schema version 4.50
+Sysmon schema version: 4.91
+Configuration file validated.
+Sysmon64 installed.
+SysmonDrv installed.
+Starting SysmonDrv.
+SysmonDrv started.
+Starting Sysmon64..
+Sysmon64 started.
+PS C:\Tools\Sysmon> Get-Service Sysmon64
+
+Status   Name               DisplayName
+------   ----               -----------
+Running  Sysmon64           Sysmon64
+
+
+PS C:\Tools\Sysmon> Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" -MaxEvents 5
+
+
+   ProviderName: Microsoft-Windows-Sysmon
+
+TimeCreated                      Id LevelDisplayName Message
+-----------                      -- ---------------- -------
+16/05/2026 15:51:34              22 Information      Dns query:...
+16/05/2026 15:51:33              11 Information      File created:...
+16/05/2026 15:51:20               1 Information      Process Create:...
+16/05/2026 15:51:05              22 Information      Dns query:...
+16/05/2026 15:50:38              22 Information      Dns query:...

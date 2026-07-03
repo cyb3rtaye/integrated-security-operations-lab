@@ -1,0 +1,40 @@
+2026/05/21 21:08:05 wazuh-agent: INFO: (6206): Ignore 'registry' entry 'HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\MpsSvc\Parameters\PortKeywords\IPTLSIn'
+2026/05/21 21:08:05 wazuh-agent: INFO: (6206): Ignore 'registry' entry 'HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\MpsSvc\Parameters\PortKeywords\IPTLSOut'
+2026/05/21 21:08:05 wazuh-agent: INFO: (6206): Ignore 'registry' entry 'HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\MpsSvc\Parameters\PortKeywords\RPC-EPMap'
+2026/05/21 21:08:05 wazuh-agent: INFO: (6206): Ignore 'registry' entry 'HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\MpsSvc\Parameters\PortKeywords\Teredo'
+2026/05/21 21:08:05 wazuh-agent: INFO: (6206): Ignore 'registry' entry 'HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\PolicyAgent\Parameters\Cache'
+2026/05/21 21:08:05 wazuh-agent: INFO: (6206): Ignore 'registry' entry 'HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\RunOnceEx'
+2026/05/21 21:08:05 wazuh-agent: INFO: (6206): Ignore 'registry' entry 'HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\ADOVMPPackage\Final'
+2026/05/21 21:08:05 wazuh-agent: INFO: (6207): Ignore 'registry' sregex '\Enum$'
+2026/05/21 21:08:05 wazuh-agent: INFO: Started (pid: 7024).
+2026/05/21 21:08:05 wazuh-agent: INFO: Using AES as encryption method.
+2026/05/21 21:08:05 wazuh-agent: INFO: Trying to connect to server ([192.168.56.40]:1514/tcp).
+2026/05/21 21:08:05 wazuh-modulesd:agent-upgrade: INFO: (8153): Module Agent Upgrade started.
+2026/05/21 21:08:05 wazuh-agent: INFO: Windows version is 6.0 or newer. (Microsoft Windows 11 Enterprise Evaluation [Ver: 10.0.26200.8457] |DESKTOP-QKT6LKD |x86_64 - Wazuh v4.14.5).
+2026/05/21 21:08:05 sca: INFO: Module started.
+2026/05/21 21:08:05 sca: INFO: Loaded policy 'C:\Program Files (x86)\ossec-agent\ruleset\sca\cis_win11_enterprise.yml'
+2026/05/21 21:08:05 sca: INFO: Starting Security Configuration Assessment scan.
+2026/05/21 21:08:05 wazuh-agent: INFO: (1951): Analyzing event log: 'Application'.
+2026/05/21 21:08:05 wazuh-agent: INFO: (1951): Analyzing event log: 'Security'.
+2026/05/21 21:08:05 wazuh-agent: INFO: (1951): Analyzing event log: 'System'.
+2026/05/21 21:08:05 wazuh-agent: INFO: (1951): Analyzing event log: 'Microsoft-Windows-Sysmon/Operational'.
+2026/05/21 21:08:05 wazuh-agent: INFO: (1951): Analyzing event log: 'Microsoft-Windows-PowerShell/Operational'.
+2026/05/21 21:08:05 wazuh-agent: INFO: (1950): Analyzing file: 'active-response\active-responses.log'.
+2026/05/21 21:08:05 wazuh-modulesd:osquery: INFO: Module disabled. Exiting...
+2026/05/21 21:08:05 wazuh-agent: INFO: (4102): Connected to the server ([192.168.56.40]:1514/tcp).
+2026/05/21 21:08:05 wazuh-modulesd:ciscat: INFO: Module disabled. Exiting...
+2026/05/21 21:08:05 wazuh-modulesd:syscollector: INFO: Module started.
+2026/05/21 21:08:05 wazuh-modulesd:syscollector: INFO: Starting evaluation.
+2026/05/21 21:08:05 wazuh-agent: INFO: (6000): Starting daemon...
+2026/05/21 21:08:05 wazuh-agent: INFO: (6010): File integrity monitoring scan frequency: 43200 seconds
+2026/05/21 21:08:05 wazuh-agent: INFO: (6008): File integrity monitoring scan started.
+2026/05/21 21:08:05 rootcheck: INFO: Starting rootcheck scan.
+2026/05/21 21:08:05 sca: INFO: Starting evaluation of policy: 'C:\Program Files (x86)\ossec-agent\ruleset\sca\cis_win11_enterprise.yml'
+2026/05/21 21:08:05 wazuh-agent: INFO: Started (pid: 7024).
+2026/05/21 21:08:07 wazuh-modulesd:syscollector: INFO: Evaluation finished.
+2026/05/21 21:08:10 rootcheck: INFO: Ending rootcheck scan.
+2026/05/21 21:08:28 wazuh-agent: INFO: (6009): File integrity monitoring scan ended.
+2026/05/21 21:08:28 wazuh-agent: INFO: FIM sync module started.
+2026/05/21 21:08:30 wazuh-agent: INFO: (6012): Real-time file integrity monitoring started.
+2026/05/21 21:08:41 sca: INFO: Evaluation finished for policy 'C:\Program Files (x86)\ossec-agent\ruleset\sca\cis_win11_enterprise.yml'
+2026/05/21 21:08:41 sca: INFO: Security Configuration Assessment scan finished. Duration: 36 seconds.

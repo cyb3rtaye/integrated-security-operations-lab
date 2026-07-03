@@ -1,0 +1,15 @@
+*.code-workspace
+.vscode/
+Thumbs.db
+.DS_Store
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+secrets/
+credentials/
+*.zip
+__pycache__/

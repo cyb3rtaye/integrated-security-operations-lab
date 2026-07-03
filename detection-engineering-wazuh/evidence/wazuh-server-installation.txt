@@ -1,0 +1,147 @@
+wazuh-admin@wazuh-server:~$ cd ~
+curl -sO https://packages.wazuh.com/4.14/wazuh-install.sh
+sudo bash ./wazuh-install.sh -a
+20/05/2026 00:06:02 INFO: Starting Wazuh installation assistant. Wazuh version: 4.14.5
+20/05/2026 00:06:02 INFO: Verbose logging redirected to /var/log/wazuh-install.log
+20/05/2026 00:06:02 INFO: The recommended systems are: Red Hat Enterprise Linux 7, 8, 9; CentOS 7, 8; Amazon Linux 2; Amazon Linux 2023; Ubuntu 16.04, 18.04, 20.04, 22.04; Rocky Linux 9.4.
+20/05/2026 00:06:02 WARNING: The current system does not match with the list of recommended systems. The installation may not work properly.
+20/05/2026 00:06:07 INFO: --- Dependencies ----
+20/05/2026 00:06:07 INFO: Installing gawk.
+20/05/2026 00:06:12 INFO: Verifying that your system meets the recommended minimum hardware requirements.
+20/05/2026 00:06:12 INFO: Wazuh web interface port will be 443.
+20/05/2026 00:06:18 INFO: --- Dependencies ----
+20/05/2026 00:06:18 INFO: Installing apt-transport-https.
+20/05/2026 00:06:21 INFO: Installing debhelper.
+20/05/2026 00:06:30 INFO: Wazuh repository added.
+20/05/2026 00:06:30 INFO: --- Configuration files ---
+20/05/2026 00:06:30 INFO: Generating configuration files.
+20/05/2026 00:06:31 INFO: Generating the root certificate.
+20/05/2026 00:06:31 INFO: Generating Admin certificates.
+20/05/2026 00:06:31 INFO: Generating Wazuh indexer certificates.
+20/05/2026 00:06:31 INFO: Generating Filebeat certificates.
+20/05/2026 00:06:32 INFO: Generating Wazuh dashboard certificates.
+20/05/2026 00:06:32 INFO: Created wazuh-install-files.tar. It contains the Wazuh cluster key, certificates, and passwords necessary for installation.
+20/05/2026 00:06:32 INFO: --- Wazuh indexer ---
+20/05/2026 00:06:32 INFO: Starting Wazuh indexer installation.
+20/05/2026 00:07:03 INFO: Wazuh indexer installation finished.
+20/05/2026 00:07:03 INFO: Wazuh indexer post-install configuration finished.
+20/05/2026 00:07:03 INFO: Starting service wazuh-indexer.
+20/05/2026 00:07:29 INFO: wazuh-indexer service started.
+20/05/2026 00:07:29 INFO: Initializing Wazuh indexer cluster security settings.
+20/05/2026 00:07:35 INFO: Wazuh indexer cluster security configuration initialized.
+20/05/2026 00:07:35 INFO: Wazuh indexer cluster initialized.
+20/05/2026 00:07:35 INFO: --- Wazuh server ---
+20/05/2026 00:07:35 INFO: Starting the Wazuh manager installation.
+20/05/2026 00:10:37 INFO: Wazuh manager installation finished.
+20/05/2026 00:10:37 INFO: Wazuh manager vulnerability detection configuration finished.
+20/05/2026 00:10:37 INFO: Starting service wazuh-manager.
+20/05/2026 00:10:53 INFO: wazuh-manager service started.
+20/05/2026 00:10:53 INFO: Starting Filebeat installation.
+20/05/2026 00:11:03 INFO: Filebeat installation finished.
+20/05/2026 00:11:04 INFO: Filebeat post-install configuration finished.
+20/05/2026 00:11:04 INFO: Starting service filebeat.
+20/05/2026 00:11:08 INFO: filebeat service started.
+20/05/2026 00:11:08 INFO: --- Wazuh dashboard ---
+20/05/2026 00:11:08 INFO: Starting Wazuh dashboard installation.
+20/05/2026 00:13:50 INFO: Wazuh dashboard installation finished.
+20/05/2026 00:13:50 INFO: Wazuh dashboard post-install configuration finished.
+20/05/2026 00:13:50 INFO: Starting service wazuh-dashboard.
+20/05/2026 00:13:52 INFO: wazuh-dashboard service started.
+20/05/2026 00:13:54 INFO: Updating the internal users.
+20/05/2026 00:14:01 INFO: A backup of the internal users has been saved in the /etc/wazuh-indexer/internalusers-backup folder.
+20/05/2026 00:14:16 INFO: The filebeat.yml file has been updated to use the Filebeat Keystore username and password.
+20/05/2026 00:14:54 INFO: Initializing Wazuh dashboard web application.
+20/05/2026 00:14:55 INFO: Wazuh dashboard web application initialized.
+20/05/2026 00:14:55 INFO: --- Summary ---
+20/05/2026 00:14:55 INFO: You can access the web interface https://<wazuh-dashboard-ip>:443
+    User: admin
+    Password: PASSWORD_REDACTED
+20/05/2026 00:14:55 INFO: --- Dependencies ----
+20/05/2026 00:14:55 INFO: Removing gawk.
+20/05/2026 00:15:01 INFO: Installation finished.
+wazuh-admin@wazuh-server:~$ sudo systemctl status wazuh-manager --no-pager
+sudo systemctl status wazuh-indexer --no-pager
+sudo systemctl status wazuh-dashboard --no-pager
+● wazuh-manager.service - Wazuh manager
+     Loaded: loaded (/usr/lib/systemd/system/wazuh-manager.service; enabled; preset: enabled)
+     Active: active (running) since Wed 2026-05-20 00:14:35 BST; 3min 53s ago
+ Invocation: 780fcbd1012b44149236bea2793c6ccd
+      Tasks: 211 (limit: 6346)
+     Memory: 781.6M (peak: 782.1M)
+        CPU: 1min 9.688s
+     CGroup: /system.slice/wazuh-manager.service
+             ├─62962 /var/ossec/framework/python/bin/python3 /var/ossec/api/scripts/wazuh_apid.py
+             ├─62963 /var/ossec/framework/python/bin/python3 /var/ossec/api/scripts/wazuh_apid.py
+             ├─62964 /var/ossec/framework/python/bin/python3 /var/ossec/api/scripts/wazuh_apid.py
+             ├─62967 /var/ossec/framework/python/bin/python3 /var/ossec/api/scripts/wazuh_apid.py
+             ├─62970 /var/ossec/framework/python/bin/python3 /var/ossec/api/scripts/wazuh_apid.py
+             ├─63011 /var/ossec/bin/wazuh-authd
+             ├─63026 /var/ossec/bin/wazuh-db
+             ├─63059 /var/ossec/bin/wazuh-execd
+             ├─63072 /var/ossec/bin/wazuh-analysisd
+             ├─63081 /var/ossec/bin/wazuh-syscheckd
+             ├─63128 /var/ossec/bin/wazuh-remoted
+             ├─63164 /var/ossec/bin/wazuh-logcollector
+             ├─63184 /var/ossec/bin/wazuh-monitord
+             └─63193 /var/ossec/bin/wazuh-modulesd
+
+May 20 00:14:29 wazuh-server env[62898]: Started wazuh-syscheckd...
+May 20 00:14:30 wazuh-server env[62898]: Started wazuh-remoted...
+May 20 00:14:31 wazuh-server env[62898]: Started wazuh-logcollector...
+May 20 00:14:31 wazuh-server env[62898]: Started wazuh-monitord...
+May 20 00:14:31 wazuh-server env[63191]: 2026/05/20 00:14:31 wazuh-modulesd:router: INFO: Loaded router module.
+May 20 00:14:31 wazuh-server env[63191]: 2026/05/20 00:14:31 wazuh-modulesd:content_manager: INFO: Loaded content_manager module.
+May 20 00:14:31 wazuh-server env[63191]: 2026/05/20 00:14:31 wazuh-modulesd:inventory-harvester: INFO: Loaded Inventory harvester module.
+May 20 00:14:33 wazuh-server env[62898]: Started wazuh-modulesd...
+May 20 00:14:35 wazuh-server env[62898]: Completed.
+May 20 00:14:35 wazuh-server systemd[1]: Started wazuh-manager.service - Wazuh manager.
+● wazuh-indexer.service - wazuh-indexer
+     Loaded: loaded (/usr/lib/systemd/system/wazuh-indexer.service; enabled; preset: enabled)
+     Active: active (running) since Wed 2026-05-20 00:07:29 BST; 10min ago
+ Invocation: 2f0efc98c91f40a3852b1547ca5048e1
+       Docs: https://documentation.wazuh.com
+   Main PID: 8819 (java)
+      Tasks: 71 (limit: 6346)
+     Memory: 1.3G (peak: 1.3G)
+        CPU: 1min 28.285s
+     CGroup: /system.slice/wazuh-indexer.service
+             └─8819 /usr/share/wazuh-indexer/jdk/bin/java -Xshare:auto -Dopensearch.networkaddress.cache.ttl=60 -Dopensearch.networkaddress.cache.negativ…
+
+May 20 00:07:12 wazuh-server systemd-entrypoint[8819]: WARNING: System::setSecurityManager has been called by org.opensearch.bootstrap.OpenSear….19.5.jar)
+May 20 00:07:12 wazuh-server systemd-entrypoint[8819]: WARNING: Please consider reporting this to the maintainers of org.opensearch.bootstrap.OpenSearch
+May 20 00:07:12 wazuh-server systemd-entrypoint[8819]: WARNING: System::setSecurityManager will be removed in a future release
+May 20 00:07:13 wazuh-server systemd-entrypoint[8819]: May 20, 2026 12:07:13 AM sun.util.locale.provider.LocaleProviderAdapter <clinit>
+May 20 00:07:13 wazuh-server systemd-entrypoint[8819]: WARNING: COMPAT locale provider will be removed in a future release
+May 20 00:07:14 wazuh-server systemd-entrypoint[8819]: WARNING: A terminally deprecated method in java.lang.System has been called
+May 20 00:07:14 wazuh-server systemd-entrypoint[8819]: WARNING: System::setSecurityManager has been called by org.opensearch.bootstrap.Security….19.5.jar)
+May 20 00:07:14 wazuh-server systemd-entrypoint[8819]: WARNING: Please consider reporting this to the maintainers of org.opensearch.bootstrap.Security
+May 20 00:07:14 wazuh-server systemd-entrypoint[8819]: WARNING: System::setSecurityManager will be removed in a future release
+May 20 00:07:29 wazuh-server systemd[1]: Started wazuh-indexer.service - wazuh-indexer.
+Hint: Some lines were ellipsized, use -l to show in full.
+● wazuh-dashboard.service - wazuh-dashboard
+     Loaded: loaded (/etc/systemd/system/wazuh-dashboard.service; enabled; preset: enabled)
+     Active: active (running) since Wed 2026-05-20 00:14:40 BST; 3min 48s ago
+ Invocation: 8d26e2ffaeda4e8197e764c9fa7684c6
+   Main PID: 64132 (node)
+      Tasks: 11 (limit: 6346)
+     Memory: 161.5M (peak: 257.4M)
+        CPU: 11.185s
+     CGroup: /system.slice/wazuh-dashboard.service
+             └─64132 /usr/share/wazuh-dashboard/node/bin/node --no-warnings --max-http-header-size=65536 --unhandled-rejections=warn /usr/share/wazuh-das…
+
+May 20 00:14:53 wazuh-server opensearch-dashboards[64132]: {"type":"log","@timestamp":"2026-05-19T23:14:53Z","tags":["listening","info"],"pid":6…0.0:443"}
+May 20 00:14:53 wazuh-server opensearch-dashboards[64132]: {"type":"log","@timestamp":"2026-05-19T23:14:53Z","tags":["info","http","server","Ope…0.0:443"}
+May 20 00:14:53 wazuh-server opensearch-dashboards[64132]: {"type":"log","@timestamp":"2026-05-19T23:14:53Z","tags":["info","plugins","wazuh","c…emplate"}
+May 20 00:14:53 wazuh-server opensearch-dashboards[64132]: {"type":"log","@timestamp":"2026-05-19T23:14:53Z","tags":["info","plugins","wazuh","m…emplate"}
+May 20 00:14:54 wazuh-server opensearch-dashboards[64132]: {"type":"log","@timestamp":"2026-05-19T23:14:54Z","tags":["info","plugins","wazuh","m…w index"}
+May 20 00:14:55 wazuh-server opensearch-dashboards[64132]: [agentkeepalive:deprecated] options.freeSocketKeepAliveTimeout is deprecated, please …t instead
+May 20 00:14:55 wazuh-server opensearch-dashboards[64132]: {"type":"response","@timestamp":"2026-05-19T23:14:54Z","tags":[],"pid":64132,"method":"get","s…
+May 20 00:15:00 wazuh-server opensearch-dashboards[64132]: {"type":"log","@timestamp":"2026-05-19T23:15:00Z","tags":["error","opensearch","data"… exists"}
+May 20 00:15:00 wazuh-server opensearch-dashboards[64132]: {"type":"log","@timestamp":"2026-05-19T23:15:00Z","tags":["info","plugins","wazuh","m…w index"}
+May 20 00:15:00 wazuh-server opensearch-dashboards[64132]: {"type":"log","@timestamp":"2026-05-19T23:15:00Z","tags":["info","plugins","wazuh","c…created"}
+Hint: Some lines were ellipsized, use -l to show in full.
+wazuh-admin@wazuh-server:~$ sudo ss -tulnp | grep -E '1514|1515|443|5601|9200'
+tcp   LISTEN 0      511               0.0.0.0:443        0.0.0.0:*    users:(("node",pid=64132,fd=19))
+tcp   LISTEN 0      128               0.0.0.0:1514       0.0.0.0:*    users:(("wazuh-remoted",pid=63128,fd=4))
+tcp   LISTEN 0      128               0.0.0.0:1515       0.0.0.0:*    users:(("wazuh-authd",pid=63011,fd=6))
+tcp   LISTEN 0      4096   [::ffff:127.0.0.1]:9200             *:*    users:(("java",pid=8819,fd=618))

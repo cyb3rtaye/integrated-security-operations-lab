@@ -1,0 +1,90 @@
+hostname
+wazuh-server
+
+whoami
+wazuh-admin
+
+ip a
+
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute
+       valid_lft forever preferred_lft forever
+2: enp0s3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether 08:00:27:16:01:54 brd ff:ff:ff:ff:ff:ff
+    inet 10.10.10.6/24 brd 10.10.10.255 scope global dynamic noprefixroute enp0s3
+       valid_lft 397sec preferred_lft 397sec
+    inet6 fe80::a00:27ff:fe16:154/64 scope link noprefixroute
+       valid_lft forever preferred_lft forever
+3: enp0s8: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether 08:00:27:f7:32:c9 brd ff:ff:ff:ff:ff:ff
+    altname enx080027f732c9
+    inet 192.168.56.40/24 brd 192.168.56.255 scope global noprefixroute enp0s8
+       valid_lft forever preferred_lft forever
+    inet6 fe80::db0d:2928:5618:154c/64 scope link noprefixroute
+       valid_lft forever preferred_lft forever
+ip route
+resolvectl status
+ping -c 4 192.168.56.30
+nslookup cyber-lab.local
+nslookup DC01.cyber-lab.local
+ping -c 4 google.com
+default via 10.10.10.1 dev enp0s3 proto dhcp src 10.10.10.6 metric 100
+10.10.10.0/24 dev enp0s3 proto kernel scope link src 10.10.10.6 metric 100
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.40 metric 101
+Global
+         Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+  resolv.conf mode: stub
+
+Link 2 (enp0s3)
+    Current Scopes: DNS
+         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 8.8.8.8
+       DNS Servers: 8.8.8.8 1.1.1.1
+     Default Route: yes
+
+Link 3 (enp0s8)
+    Current Scopes: DNS
+         Protocols: -DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 192.168.56.30
+       DNS Servers: 192.168.56.30
+        DNS Domain: cyber-lab.local
+     Default Route: no
+PING 192.168.56.30 (192.168.56.30) 56(84) bytes of data.
+64 bytes from 192.168.56.30: icmp_seq=1 ttl=128 time=0.558 ms
+64 bytes from 192.168.56.30: icmp_seq=2 ttl=128 time=0.386 ms
+64 bytes from 192.168.56.30: icmp_seq=3 ttl=128 time=0.408 ms
+64 bytes from 192.168.56.30: icmp_seq=4 ttl=128 time=0.674 ms
+
+--- 192.168.56.30 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3101ms
+rtt min/avg/max/mdev = 0.386/0.506/0.674/0.117 ms
+Server:		127.0.0.53
+Address:	127.0.0.53#53
+
+Non-authoritative answer:
+Name:	cyber-lab.local
+Address: 10.10.10.4
+Name:	cyber-lab.local
+Address: 192.168.56.30
+
+Server:		127.0.0.53
+Address:	127.0.0.53#53
+
+Non-authoritative answer:
+Name:	DC01.cyber-lab.local
+Address: 192.168.56.30
+Name:	DC01.cyber-lab.local
+Address: 10.10.10.4
+
+PING google.com (142.250.151.100) 56(84) bytes of data.
+64 bytes from st-in-f100.1e100.net (142.250.151.100): icmp_seq=1 ttl=64 time=4.84 ms
+64 bytes from st-in-f100.1e100.net (142.250.151.100): icmp_seq=2 ttl=64 time=6.09 ms
+64 bytes from st-in-f100.1e100.net (142.250.151.100): icmp_seq=3 ttl=64 time=5.19 ms
+64 bytes from st-in-f100.1e100.net (142.250.151.100): icmp_seq=4 ttl=64 time=5.15 ms
+
+--- google.com ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3010ms
+rtt min/avg/max/mdev = 4.842/5.319/6.090/0.465 ms

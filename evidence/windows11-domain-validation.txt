@@ -1,0 +1,88 @@
+Windows PowerShell
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+Install the latest PowerShell for new features and improvements! https://aka.ms/PSWindows
+
+PS C:\WINDOWS\system32> hostname
+DESKTOP-QKT6LKD
+PS C:\WINDOWS\system32> whoami
+cyber-lab\administrator
+PS C:\WINDOWS\system32> ipconfig /all
+
+Windows IP Configuration
+
+   Host Name . . . . . . . . . . . . : DESKTOP-QKT6LKD
+   Primary Dns Suffix  . . . . . . . : cyber-lab.local
+   Node Type . . . . . . . . . . . . : Hybrid
+   IP Routing Enabled. . . . . . . . : No
+   WINS Proxy Enabled. . . . . . . . : No
+   DNS Suffix Search List. . . . . . : cyber-lab.local
+                                       REDACTED
+
+Ethernet adapter Ethernet 2:
+
+   Connection-specific DNS Suffix  . :
+   Description . . . . . . . . . . . : Intel(R) PRO/1000 MT Desktop Adapter #2
+   Physical Address. . . . . . . . . : 08-00-27-97-2B-3F
+   DHCP Enabled. . . . . . . . . . . : No
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::f534:6722:4f16:a962%13(Preferred)
+   IPv4 Address. . . . . . . . . . . : 192.168.56.20(Preferred)
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . :
+   DHCPv6 IAID . . . . . . . . . . . : 168296487
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-31-8A-93-0E-08-00-27-92-59-D0
+   DNS Servers . . . . . . . . . . . : 192.168.56.30
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+
+Ethernet adapter Ethernet:
+
+   Connection-specific DNS Suffix  . : REDACTED
+   Description . . . . . . . . . . . : Intel(R) PRO/1000 MT Desktop Adapter
+   Physical Address. . . . . . . . . : 08-00-27-92-59-D0
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::66c3:ecc4:b31b:a917%9(Preferred)
+   IPv4 Address. . . . . . . . . . . : 10.10.10.5(Preferred)
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Lease Obtained. . . . . . . . . . : 07 May 2026 23:54:07
+   Lease Expires . . . . . . . . . . : 11 May 2026 13:58:50
+   Default Gateway . . . . . . . . . : 10.10.10.1
+   DHCP Server . . . . . . . . . . . : 10.10.10.2
+   DHCPv6 IAID . . . . . . . . . . . : 84410407
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-31-8A-93-0E-08-00-27-92-59-D0
+   DNS Servers . . . . . . . . . . . : 192.168.1.1
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+PS C:\WINDOWS\system32> ping 192.168.56.30
+
+Pinging 192.168.56.30 with 32 bytes of data:
+Reply from 192.168.56.30: bytes=32 time<1ms TTL=128
+Reply from 192.168.56.30: bytes=32 time<1ms TTL=128
+Reply from 192.168.56.30: bytes=32 time<1ms TTL=128
+Reply from 192.168.56.30: bytes=32 time<1ms TTL=128
+
+Ping statistics for 192.168.56.30:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+PS C:\WINDOWS\system32> nslookup cyber-lab.local
+Server:  UnKnown
+Address:  192.168.56.30
+
+Name:    cyber-lab.local
+Addresses:  192.168.56.30
+          10.10.10.4
+
+PS C:\WINDOWS\system32> nltest /dsgetdc:cyber-lab.local
+           DC: \\DC01.cyber-lab.local
+      Address: \\192.168.56.30
+     Dom Guid: REDACTED
+     Dom Name: cyber-lab.local
+  Forest Name: cyber-lab.local
+ Dc Site Name: Default-First-Site-Name
+Our Site Name: Default-First-Site-Name
+        Flags: PDC GC DS LDAP KDC TIMESERV GTIMESERV WRITABLE DNS_DC DNS_DOMAIN DNS_FOREST CLOSE_SITE FULL_SECRET WS DS_8 DS_9 DS_10 KEYLIST DS_13
+The command completed successfully
+PS C:\WINDOWS\system32> systeminfo | findstr /B /C:"Domain" /C:"Logon Server"
+Domain:                        cyber-lab.local
+Logon Server:                  \\DC01

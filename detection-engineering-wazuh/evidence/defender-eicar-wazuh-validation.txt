@@ -1,0 +1,47 @@
+data.win.eventdata.threat Name
+Virus:DOS/EICAR_Test_File
+
+data.win.eventdata.type ID
+0
+
+data.win.eventdata.type Name
+Concrete
+
+data.win.system.channel
+Microsoft-Windows-Windows Defender/Operational
+
+data.win.system.computer
+DESKTOP-QKT6LKD.cyber-lab.local
+
+data.win.system.eventID
+1117
+
+data.win.system.eventRecordID
+1599
+
+data.win.system.keywords
+0x8000000000000000
+
+data.win.system.level
+4
+
+data.win.system.message
+"Microsoft Defender Antivirus has detected malware or potentially unwanted software using Defender security intelligence and applied the remediation action defined in the security settings.
+ For more information please see the following:
+https://go.microsoft.com/fwlink/?linkid=37020&name=Virus:DOS/EICAR_Test_File&threatid=2147519003&enterprise=0
+    Name: Virus:DOS/EICAR_Test_File
+    ID: 2147519003
+    Severity: Severe
+    Category: Virus
+    Path: file:_C:\Users\Administrator\Desktop\eicar-test-2.txt
+    Detection Origin: Local machine
+    Detection Type: Concrete
+    Detection Source: Real-Time Protection
+    User: NT AUTHORITY\SYSTEM
+    Process Name: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    Action: Quarantine
+    Action Status:  No additional actions required
+    Error Code: 0x00000000
+    Error description: The operation completed successfully.
+    Security intelligence Version: AV: 1.451.276.0, AS: 1.451.276.0, NIS: 1.451.276.0
+    Engine Version: AM: 1.1.26040.8, NIS: 1.1.26040.8"

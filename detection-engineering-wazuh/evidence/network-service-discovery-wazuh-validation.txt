@@ -1,0 +1,44 @@
+Network Service Discovery Wazuh Validation Evidence
+==================================================
+
+Scenario:
+Network Service Discovery
+
+MITRE ATT&CK:
+T1046 - Network Service Discovery
+
+Test activity:
+Test-NetConnection was used from the Windows 11 endpoint to check reachable services on lab hosts.
+
+Validated endpoint:
+DESKTOP-QKT6LKD
+Endpoint IP: 192.168.56.20
+User context: CYBER-LAB\Administrator
+Wazuh manager: wazuh-server
+
+Key Wazuh archive evidence:
+PowerShell Operational event:
+- Channel: Microsoft-Windows-PowerShell/Operational
+- Event ID: 4103
+- Command: Test-NetConnection
+- Target observed: 192.168.56.40
+- Port observed: 443
+
+Sysmon network event:
+- Channel: Microsoft-Windows-Sysmon/Operational
+- Event ID: 3
+- Event type: Network connection detected
+- Source IP: 192.168.56.20
+- Destination IP: 192.168.56.40
+- Destination port: 443
+- Destination port name: https
+- Process image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+
+Validation result:
+Network service discovery telemetry was successfully collected by Wazuh archives.
+
+Custom rule note:
+A custom Wazuh rule, rule ID 100110, was attempted for this scenario but did not fire during testing. The scenario is therefore documented using confirmed Wazuh archive telemetry and marked for future custom rule tuning.
+
+Conclusion:
+This confirms that network service discovery activity from the Windows 11 endpoint was captured by PowerShell and Sysmon telemetry and reached Wazuh archives.

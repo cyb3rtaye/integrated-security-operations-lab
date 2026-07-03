@@ -1,0 +1,15 @@
+Timestamp: Jun 2, 2026 @ 14:19:17.326
+agent.name: DESKTOP-QKT6LKD
+agent.ip: 192.168.56.20
+manager.name: wazuh-server
+data.win.eventdata.parentCommandLine: net user
+data.win.eventdata.commandLine: C:\WINDOWS\system32\net1 user
+data.win.eventdata.image: C:\Windows\SysWOW64\net1.exe
+data.win.system.channel: Microsoft-Windows-Sysmon/Operational
+data.win.system.eventID: 1
+data.win.system.computer: DESKTOP-QKT6LKD.cyber-lab.local
+rule.description: Discovery activity executed
+rule.id: 92031
+rule.mitre.id: T1087
+rule.mitre.technique: Account Discovery
+rule.mitre.tactic: Discovery

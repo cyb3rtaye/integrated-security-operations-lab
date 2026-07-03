@@ -1,0 +1,59 @@
+Group Discovery Wazuh Validation Evidence
+========================================
+
+Scenario:
+Group Discovery
+
+Observed command:
+net localgroup Administrators
+
+Wazuh agent:
+DESKTOP-QKT6LKD
+
+Endpoint IP:
+192.168.56.20
+
+Domain:
+CYBER-LAB / cyber-lab.local
+
+Wazuh manager:
+wazuh-server
+
+Telemetry source:
+Windows endpoint event collected by Wazuh
+
+Event channel:
+Security and supporting process telemetry visible in Wazuh Discover
+
+Event ID:
+4688
+
+Event type:
+A new process has been created
+
+Process evidence:
+data.win.eventdata.commandLine: C:\WINDOWS\system32\net1 localgroup Administrators
+data.win.eventdata.newProcessName: C:\Windows\System32\net1.exe
+data.win.eventdata.parentProcessName: C:\Windows\System32\net.exe
+data.win.eventdata.subjectDomainName: CYBER-LAB
+data.win.eventdata.subjectUserName: Administrator
+
+Endpoint:
+data.win.system.computer: DESKTOP-QKT6LKD.cyber-lab.local
+
+MITRE ATT&CK mapping:
+T1069 - Permission Groups Discovery
+
+Detection chain:
+net localgroup Administrators
+        ↓
+Windows Security Event ID 4688 / process telemetry
+        ↓
+Wazuh agent
+        ↓
+Wazuh manager
+        ↓
+Wazuh Discover visibility
+
+Conclusion:
+This evidence confirms that group discovery activity was executed on the Windows 11 endpoint and was visible in Wazuh. The key observable is the command line C:\WINDOWS\system32\net1 localgroup Administrators, which supports the Group Discovery scenario mapped to MITRE ATT&CK T1069 Permission Groups Discovery.

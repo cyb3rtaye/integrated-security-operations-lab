@@ -1,0 +1,11 @@
+Kerberos TGS Request Local Validation Evidence
+==============================================
+
+Source: DC01 Windows Security log
+Event ID: 4769
+Message: A Kerberos service ticket was requested
+Domain Controller: DC01
+Domain: cyber-lab.local
+
+Result:
+DC01 generated the expected Kerberos service-ticket telemetry. This confirms local Event ID 4769 availability only; it does not prove Kerberoasting.
