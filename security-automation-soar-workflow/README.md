@@ -23,3 +23,29 @@ Automation may enrich, notify and prepare case records. Endpoint isolation, acco
 ## Security Scope
 
 All workflow testing uses controlled lab alerts and redacted integration details.
+
+<!-- TINES-WORKFLOW-001-STATUS -->
+
+## Tines Workflow 001 Status
+
+`Workflow 001 - Suspicious PowerShell Download and Execute` has been implemented and validated end to end in Tines.
+
+The workflow demonstrates:
+
+- Wazuh-style alert ingestion
+- Alert extraction and rule validation
+- High-severity gating
+- Investigation-context creation
+- MITRE ATT&CK enrichment
+- Analyst-facing review
+- Human approval and rationale collection
+- Analyst decision recording
+- Final investigation-record preparation
+- No automatic endpoint containment
+
+Supporting files:
+
+- [`soar-workflow-001-powershell-download-execute.md`](./soar-workflow-001-powershell-download-execute.md)
+- [`tines-live-workflow-001-powershell-validation.md`](./tines-live-workflow-001-powershell-validation.md)
+- [`tines-exports/`](./tines-exports/)
+- [`evidence/tines-workflow-001/`](./evidence/tines-workflow-001/)
